@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio</title>
+    <style>
+        body {
+            background-image: url(Imagenes/spacee3.gif);
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo animado con naves volando */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .nave {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-image: url('nave1.png'); /* Reemplaza con tu imagen de nave */
+            background-size: cover;
+            animation: fly 10s linear infinite;
+        }
+        .nave:nth-child(2) {
+            background-image: url('nave2.png'); /* Otra nave */
+            animation-duration: 12s;
+            animation-delay: 2s;
+        }
+        .nave:nth-child(3) {
+            background-image: url('nave3.png'); /* Otra nave */
+            animation-duration: 15s;
+            animation-delay: 4s;
+        }
+        @keyframes fly {
+            0% { left: -100px; top: 20%; }
+            100% { left: 100vw; top: 80%; }
+        }
+
+        /* Barra superior interactiva */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+            transition: background-color 0.3s;
+        }
+        .navbar:hover {
+            background-color: rgba(0, 0, 0, 1);
+        }
+        .star {
+            font-size: 30px;
+            color: gold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .star:hover {
+            transform: scale(1.2);
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a:hover {
+            background-color: gold;
+            color: #000;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background-image: url('avatar.jpg'); /* Reemplaza con tu imagen */
+            background-size: cover;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%); /* Forma triangular */
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .avatar:hover {
+            transform: rotate(10deg);
+        }
+
+        /* Contenido principal */
+        .container {
+            padding: 120px 20px 20px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 50px;
+            padding-top: 50px; /* Espacio para el scroll */
+        }
+        .section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .project {
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+        }
+        .project img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 2px solid #fff;
+            transition: transform 0.3s;
+        }
+        .project img:hover {
+            transform: scale(1.1);
+        }
+        .project p {
+            margin-top: 10px;
+            font-size: 1em;
+        }
+
+        /* Apartados desplegables */
+        .dropdown {
+            margin: 20px 0;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .dropdown:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .dropdown-content {
+            display: none;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.8);
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        /* Herramientas como cuadros cuadrados */
+        .tools {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .tool {
+            width: 120px; /* Ancho fijo para cuadrados */
+            height: 120px; /* Alto fijo para cuadrados */
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid #fff;
+            border-radius: 10px; /* Bordes redondeados */
+            color: #fff;
+            text-align: center;
+            transition: background-color 0.3s, transform 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        .tool:hover {
+            background-color: gold;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        /* Estilos para el nuevo contenido agregado */
+        .intro-section {
+            margin-bottom: 40px;
+            text-align: left;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .intro-section p {
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .intro-section hr {
+            border: 1px solid #fff;
+            margin: 20px 0;
+        }
+        .intro-section h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        .intro-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .intro-section li {
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="nave"></div>
+        <div class="nave"></div>
+        <div class="nave"></div>
+    </div>
+
+    <div class="navbar">
+        <div class="star" onclick="alert('¡Hola!')">★</div>
+        <div class="nav-links">
+            <a href="#ilustraciones">Ilustraciones</a>
+            <a href="#logotipos">Logotipos</a>
+            <a href="#revistas">Revistas</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="avatar" onclick="alert('¡Este soy yo!')"></div>
+    </div>
+
+    <div class="container">
+        <h1>Mis proyectos</h1>
+
+        <!-- Nuevo contenido agregado aquí -->
+        <div class="intro-section">
+            <p><strong>Sobre mí:</strong> Soy estudiante de Diseño Gráfico, actualmente cursando el 7° Tetramestre. Me considero una persona creativa y con facilidad para adaptarme a diferentes estilos de diseño y nuevos programas. Manejo herramientas como Word, Illustrator, Photoshop, InDesign, Medibang y Canva, al igual que soy ilustrador, utilizo programas como Krita, Medibang y lo que me permite desarrollar proyectos tanto de diseño gráfico de comunicación visual y de ilustrador.</p>
+            <hr>
+            <h3>Manejo de herramientas y habilidades</h3>
+            <ul>
+                <li>Manejo de herramientas de diseño y edición: Adobe Illustrator, Photoshop, InDesign y Canva.</li>
+                <li>Manejo de programas de oficina: Word, Excel y PowerPoint.</li>
+                <li>Manejo de programas de ilustración: Krita, MediBang, Clip Studio y MediBang.</li>
+                <li>Capacidad para adaptarme a distintos estilos gráficos y aprender rápidamente nuevos programas.</li>
+                <li>Experiencia en atención al cliente y manejo de caja, con trato cordial y resolución de necesidades.</li>
+                <li>Habilidades de trabajo en equipo, organización y compromiso profesional.</li>
+            </ul>
+            <hr>
+                    <div class="avatar" onclick="alert('¡Este soy yo!')"></div>
+    </div>
+        <div id="ilustraciones" class="section">
+            <h2>Ilustraciones</h2>
+            <div class="project">
+                <img src="Imagenes/sp.jpeg" alt="Ilustración 1"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción de la ilustración 1: Ilustracion echa con la aplicacion de krita.</p>
+            </div>
+            <div class="project">
+                <img src="Imagenes/obito.jpeg" alt="Ilustración 2"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción de la ilustración 2: Ilustración de mob pshico, utilizando krita.</p>
+            </div>
+            <div class="project">
+                <img src="Imagenes/din.jpeg" alt="Ilustración 3"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción de la ilustración 3: Proyecto personal sobre un T-Rex, usando MediBang.</p>
+            </div>
+                                    <hr> <!-- Línea separadora después de las imágenes -->
+        </div>
+
+        <div id="logotipos" class="section">
+            <h2>Logotipos</h2>
+            <div class="project">
+                <img src="Imagenes/LOGO.jpeg" alt="Logotipo 1"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción del logotipo 1: Diseño de logo para empaque.</p>
+            </div>
+            <div class="project">
+                <img src="Imagenes/marca ropa.jpeg" alt="Logotipo 2"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción del logotipo 2: Logo para empaque de camisetas.</p>
+            </div>
+            <div class="project">
+                <img src="Imagenes/petco.jpeg" alt="Logotipo 3"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción del logotipo 3: Diseño de marca para una clase, de la marca petco.</p>
+            </div>
+                        <hr> <!-- Línea separadora después de las imágenes -->
+        </div>
+
+        <div id="revistas" class="section">
+            <h2>Portada de revistas</h2>
+            <div class="project">
+                <img src="Imagenes/conquest revista.jpeg" alt="Revista 1"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción de la revista 1: Portada para una revista de un comic de invencible.</p>
+            </div>
+            <div class="project">
+                <img src="Imagenes/carro revista.jpeg" alt="Revista 2"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción de la revista 2: Diseño de portada para una materia de indesing.</p>
+            </div>
+            <div class="project">
+                <img src="Imagenes/revista.jpeg" alt="Revista 3"> <!-- Reemplaza con tu imagen -->
+                <p>Descripción de la revista 3: Portada de invencible para una portada .</p>
+            </div>
+                        <hr> <!-- Línea separadora después de las imágenes -->
+        </div>
+
+        <div id="habilidades" class="section">
+            <div class="dropdown" onclick="toggleDropdown('skills')">Manejo de herramientas y habilidades</div>
+            <div id="skills" class="dropdown-content">
+                <p><strong>Manejo de herramientas de diseño y edición:</strong> Adobe Illustrator, Photoshop, InDesign y Canva.</p>
+                <p><strong>Manejo de programas de oficina:</strong> Word, Excel y PowerPoint.</p>
+                <p><strong>Manejo de programas de ilustración:</strong> Krita, MediBang, Clip Studio y MediBang.</p>
+                <p><strong>Capacidad para adaptarme a distintos estilos gráficos y aprender rápidamente nuevos programas.</strong></p>
+                <p><strong>Experiencia en atención al cliente y manejo de caja, con trato cordial y resolución de necesidades.</strong></p>
+                <p><strong>Habilidades de trabajo en equipo, organización y compromiso profesional.</strong></p>
+            </div>
+                        <hr> <!-- Línea separadora después de las imágenes -->
+        </div>
+
+            <div class="tools">
+                <div class="tool">Photoshop</div>
+                <div class="tool">InDesign</div>
+                <div class="tool">Illustrator</div>
+                <div class="tool">Krita</div>
+                <div class="tool">MediBang</div>
+                <div class="tool">Premier Pro</div>
+                <div class="tool">Animate</div>
+            </div>
+                        <hr> <!-- Línea separadora después de las imágenes -->
+        </div>
+
+        <div id="contacto" class="section">
+            <div class="dropdown" onclick="toggleDropdown('contact')">Contacto</div>
+            <div id="contact" class="dropdown-content">
+                <p>+52 8136188260</p>
+                <p>nelsongalindo2006@gmail.com</p>
+                <p><a href="https://www.behance.net/nelsongalindo2" target="_blank">https://www.behance.net/nelsongalindo2</a></p>
+                <p><a href="https://www.instagram.com/tutsy_21/" target="_blank">https://www.instagram.com/tutsy_21/</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown(id) {
+            var content = document.getElementById(id);
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        }
+
+        // Scroll suave para los enlaces de navegación
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
